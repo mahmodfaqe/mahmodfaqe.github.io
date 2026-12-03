@@ -264,6 +264,28 @@ export const STATIC_PROJECTS = [
     file: "/projects/qr-studio.webp",
   },
   {
+    id: 19,
+    nama: "Pirs Quiz Game",
+    deskripsi:
+      "Live multiplayer quiz game: a host picks or writes a quiz and shows a PIN, players join from their phones and score points for fast, correct answers, with a leaderboard between questions. It runs in Kurdish, Arabic and English and installs as an app.",
+    kategori: "web-app",
+    status: "completed",
+    tools: ["React", "Vite", "Firebase", "PWA"],
+    fitur: ["Join with a PIN", "Points for speed", "Live leaderboard", "Create quizzes", "Three languages", "Installable app"],
+    namaKu: "پرس — یاریی پرسیار",
+    deskripsiKu:
+      "یاریی پرسیاری ڕاستەوخۆی فرەیاریزان: هۆست کویزێک هەڵدەبژێرێت یان دروستی دەکات و کۆدێک پیشان دەدات، یاریزانان لە مۆبایلەکانیانەوە بەشدار دەبن و بەپێی خێرایی و وەڵامی ڕاست خاڵ کۆ دەکەنەوە، لەگەڵ لیستی باشترینەکان لە نێوان پرسیارەکاندا. یارییەکە بە کوردی، عەرەبی و ئینگلیزییە و وەک ئەپ دادەمەزرێت.",
+    fiturKu: ["بەشداری بە کۆد", "خاڵ بەپێی خێرایی", "لیستی باشترینەکان", "دروستکردنی کویز", "سێزمانە", "دامەزراندن وەک ئەپ"],
+    role: "Design and development of the game, its live rooms and their security rules.",
+    roleKu: "دیزاین و دروستکردنی یارییەکە، ژوورە ڕاستەوخۆکانی و یاساکانی ئاسایشیان.",
+    audience: "Teachers, students and groups playing quizzes together in class or online.",
+    audienceKu: "مامۆستایان، خوێندکاران و گرووپەکان کە پێکەوە لە پۆل یان ئۆنلاین یاریی پرسیار دەکەن.",
+    stats: [{ value: 3, icon: "bi-translate", label: "Languages", labelKu: "زمان" }],
+    preview_url: "https://scence-bio.github.io/Pirs-Web/",
+    github_url: "",
+    file: "/projects/pirs.webp",
+  },
+  {
     id: 9,
     nama: "Quality Assurance System",
     deskripsi:
