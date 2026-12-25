@@ -209,8 +209,8 @@ export const STATIC_PROJECTS = [
     namaKu: "چاودێریی باران و بەفری GWRC",
     deskripsiKu: "چاودێریی باران، بەفر و ڕووبارەکان بۆ ئیدارەی ڕاپەڕین و هەرێمی کوردستان، بۆ سەنتەری توێژینەوەی گەرمبوونی جیهانی: نەخشەیەکی چوار مۆدێلی کەشناسی و تێکڕاکەیان بە ٢٩ چین، پێشبینیی دە ڕۆژ بۆ هەر شوێنێک، باران و بەفری وەرز بەراورد بە ساڵانی پێشوو، ئاوی ڕووبارەکان و بارانپێوەکانی ناوچەکە، بە کوردی، عەرەبی و ئینگلیزی.",
     fiturKu: ["چوار مۆدێلی کەشناسی", "٢٩ چینی نەخشە", "پێشبینیی دە ڕۆژ", "وەرز بەراورد بە ساڵانی پێشوو", "ڕووبارەکان", "سێزمانە", "دامەزراندن وەک ئەپ"],
-    role: "Rebuilt and extended a first version from the centre's team: the server that collects and keeps the weather data, the maps and charts, the tests and the deployment.",
-    roleKu: "نوێکردنەوە و فراوانکردنی یەکەم وەشانی تیمی سەنتەرەکە: ئەو سێرڤەرەی داتای کەشوهەوا کۆ دەکاتەوە و هەڵی دەگرێت، نەخشە و چارتەکان، تاقیکردنەوەکان و بڵاوکردنەوەکەی.",
+    role: "Rebuilt and extended the site's first version: the server that collects and keeps the weather data, the maps and charts, the tests and the deployment.",
+    roleKu: "نوێکردنەوە و فراوانکردنی یەکەم وەشانی ماڵپەڕەکە: ئەو سێرڤەرەی داتای کەشوهەوا کۆ دەکاتەوە و هەڵی دەگرێت، نەخشە و چارتەکان، تاقیکردنەوەکان و بڵاوکردنەوەکەی.",
     audience: "Officials, researchers and residents who follow rain, snow and rivers in the Raparin Administration and the Kurdistan Region.",
     audienceKu: "بەرپرسان، توێژەران و دانیشتووانی ئیدارەی ڕاپەڕین و هەرێمی کوردستان کە بەدواداچوون بۆ باران، بەفر و ڕووبارەکان دەکەن.",
     stats: [
