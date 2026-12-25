@@ -31,7 +31,7 @@ export const CASE_STUDIES = [
           "Record daily attendance inside the dormitory area",
           "Upload and keep official documents",
           "Report a problem in the room and follow the repair",
-          "Ask to change room, and message the administration",
+          "Ask to change room, and chat in the hostel and with the administration, with voice messages and calls",
           "Notifications about requests, attendance, repairs and announcements",
         ],
         itemsKu: [
@@ -41,7 +41,7 @@ export const CASE_STUDIES = [
           "تۆمارکردنی ئامادەبوونی ڕۆژانە لە سنووری بەشەناوخۆیی",
           "بارکردن و هەڵگرتنی بەڵگەنامە فەرمییەکان",
           "ڕاپۆرتدانی کێشەی ژوور و بەدواداچوونی چاککردنەوەکەی",
-          "داوای گۆڕینی ژوور و ناردنی نامە بۆ بەڕێوەبەرایەتی",
+          "داوای گۆڕینی ژوور، و چات لە هۆبەکەدا و لەگەڵ بەڕێوەبەرایەتی، بە نامەی دەنگی و پەیوەندییەوە",
           "ئاگاداری دەربارەی داواکاری، ئامادەبوون، چاککردنەوە و ڕاگەیاندنەکان",
         ],
       },
@@ -81,9 +81,9 @@ export const CASE_STUDIES = [
       "سێرڤەرەکەش خۆم بەڕێوەی دەبەم: بڵاوکردنەوە، HTTPS، کۆپیی یەدەگ و چاودێری.",
     ],
     outcome:
-      "More than 1,200 students and staff use the system. It runs on the web at dorm.uor.edu.krd, with apps for Android and iOS.",
+      "More than 1,200 students and staff use the system. It runs on the web at dorm.uor.edu.krd, with apps for iPhone, iPad and Android on the App Store and Google Play.",
     outcomeKu:
-      "زیاتر لە ١٢٠٠ خوێندکار و ستاف سیستەمەکە بەکاردەهێنن. لەسەر وێب لە dorm.uor.edu.krd کار دەکات، لەگەڵ ئەپ بۆ Android و iOS.",
+      "زیاتر لە ١٢٠٠ خوێندکار و ستاف سیستەمەکە بەکاردەهێنن. لەسەر وێب لە dorm.uor.edu.krd کار دەکات، لەگەڵ ئەپ بۆ iPhone، iPad و Android لە App Store و Google Play.",
     hero: {
       name: "hero",
       width: 1600,
