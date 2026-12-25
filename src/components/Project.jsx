@@ -30,6 +30,7 @@ const FILTERS = [
   { label: "Landing Page", value: "landing-page" },
   { label: "Web App", value: "web-app" },
   { label: "Mobile App", value: "mobile-app" },
+  { label: "Desktop App", value: "desktop-app" },
 ];
 
 const STATUS_PRIORITY = {
@@ -573,6 +574,7 @@ function ProjectDetailModal({ project, isAdmin, onClose }) {
                 {project.kategori === "landing-page" && t.project.categoryLanding}
                 {project.kategori === "web-app" && t.project.categoryWeb}
                 {project.kategori === "mobile-app" && t.project.categoryMobile}
+                {project.kategori === "desktop-app" && t.project.categoryDesktop}
               </span>
             </div>
 

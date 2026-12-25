@@ -373,6 +373,27 @@ export const STATIC_PROJECTS = [
     file: "/projects/snobbird.webp",
   },
   {
+    id: 24,
+    nama: "Cafeteria Point-of-Sale Repair",
+    deskripsi:
+      "Repair of the Microsoft Access point-of-sale system of a university campus cafeteria: deletions that wiped past sales stopped, invoices keep their own date and cashier, passwords stored as SHA-256, cashier and admin rights separated, the kitchen-order and daily-sales reports repaired, and shorter receipts with a printer chosen on each computer. It ships as a one-click Windows tool that works on a copy and logs every step.",
+    kategori: "desktop-app",
+    status: "completed",
+    tools: ["Microsoft Access", "VBA", "VBScript", "PowerShell"],
+    fitur: ["Sales data protected", "SHA-256 passwords", "Role-based buttons", "Reports repaired", "Printer setup", "One-click repair tool"],
+    namaKu: "چاککردنەوەی سیستەمی فرۆشتنی کافتریا",
+    deskripsiKu: "چاککردنەوەی سیستەمی فرۆشتنی (POS) کافتریای کەمپەسێکی زانکۆ کە بە Microsoft Access دروست کراوە: ئەو سڕینەوانەی فرۆشتنە کۆنەکانیان دەسڕییەوە ڕاگیران، هەر پسوولەیەک بەروار و کاشێری خۆی دەپارێزێت، وشەی نهێنی بە SHA-256 هەڵدەگیرێت، مافی کاشێر و بەڕێوەبەر جیا کرانەوە، ڕاپۆرتەکانی داواکاری مەتبەخ و فرۆشتنی ڕۆژانە چاک کرانەوە، و پسوولە کورتتر بوو و هەر کۆمپیوتەرێک پرینتەری خۆی هەڵدەبژێرێت. وەک ئامرازێکی Windows ـی یەک کلیک گەیەنرا کە لەسەر کۆپییەک کار دەکات و هەموو هەنگاوێک تۆمار دەکات.",
+    fiturKu: ["پاراستنی داتای فرۆشتن", "وشەی نهێنی بە SHA-256", "دوگمە بەپێی ڕۆڵ", "چاککردنەوەی ڕاپۆرتەکان", "ڕێکخستنی پرینتەر", "ئامرازی چاککردنەوە بە یەک کلیک"],
+    role: "Diagnosis and repair of the existing system, and the repair and setup tool for Windows.",
+    roleKu: "دۆزینەوە و چاککردنەوەی کێشەکانی سیستەمە هەبووەکە، و دروستکردنی ئامرازی چاککردنەوە و دامەزراندن بۆ Windows.",
+    audience: "The cafeteria's cashiers and manager.",
+    audienceKu: "کاشێر و بەڕێوەبەری کافتریاکە.",
+    stats: [{ value: 21, icon: "bi-tools", label: "Problems fixed", labelKu: "کێشەی چاککراو" }],
+    preview_url: "",
+    github_url: "",
+    file: "/projects/cafeteria-pos.webp",
+  },
+  {
     id: 9,
     nama: "Quality Assurance System",
     deskripsi:
