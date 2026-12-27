@@ -327,7 +327,7 @@ export const STATIC_PROJECTS = [
     audience: "Customers and salons looking for hair products, and the shop's staff who manage products and orders.",
     audienceKu: "کڕیاران و ساڵۆنەکان کە بەدوای بەرهەمی قژدا دەگەڕێن، و ستافی فرۆشگاکە کە بەرهەم و داواکارییەکان بەڕێوە دەبەن.",
     stats: [{ value: 3, icon: "bi-translate", label: "Languages", labelKu: "زمان" }],
-    preview_url: "https://zhinova.entomo.online",
+    preview_url: "https://zhinovacosmetic.com",
     github_url: "",
     file: "/projects/zhinova.webp",
   },
