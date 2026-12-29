@@ -10,6 +10,7 @@ import {
     isSectionPagePath,
 } from "../utils/sectionNavigation";
 import { getNavbarOffset, scrollToSectionId } from "../utils/sectionScroll";
+import BrandLogo from "./BrandLogo";
 
 const NAV_IDS = ["home", "about", "tools", "journey", "project", "services", "contact"];
 
@@ -152,7 +153,7 @@ export default function Navbar() {
         <nav className="navbar navbar-expand-lg fixed-top site-nav">
             <div className="container">
                 <Link className="navbar-brand" to="/#home" onClick={() => setIsNavOpen(false)} dir="ltr" lang="en">
-                    Mahmood Faqe
+                    <BrandLogo />
                 </Link>
 
                 <button

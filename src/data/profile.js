@@ -198,6 +198,27 @@ export const STATIC_PROJECTS = [
     file: "/projects/biology-department.webp",
   },
   {
+    id: 25,
+    nama: "Kurdistan Journal of Life Sciences",
+    deskripsi:
+      "A peer-reviewed scholarly journal of the University of Raparin on Open Journal Systems, in Kurdish and English: article submission and review, issues and archives, author guidelines and templates, permanent DOIs through Zenodo, and a trilingual interface in Kurdish, English and Arabic.",
+    kategori: "web-app",
+    status: "completed",
+    tools: ["OJS", "PHP", "PostgreSQL", "Docker"],
+    fitur: ["Submission and review", "Issues and archives", "Zenodo DOIs", "Author templates", "Trilingual interface", "Nightly backups"],
+    namaKu: "گۆڤاری کوردستان بۆ زانستەکانی ژیان",
+    deskripsiKu: "گۆڤارێکی زانستیی هەڵسەنگێنراوی زانکۆی ڕاپەڕین لەسەر Open Journal Systems، بە کوردی و ئینگلیزی: پێشکەشکردن و هەڵسەنگاندنی توێژینەوە، ژمارە و ئەرشیف، ڕێنمایی و قاڵبی نووسەران، DOI ـی هەمیشەیی لە ڕێگەی Zenodo، و ڕووکارێکی سێزمانە بە کوردی، ئینگلیزی و عەرەبی.",
+    fiturKu: ["پێشکەشکردن و هەڵسەنگاندن", "ژمارە و ئەرشیف", "DOI لە Zenodo", "قاڵبی نووسەران", "ڕووکاری سێزمانە", "پاشەکەوتی شەوانە"],
+    role: "Setup, theming and deployment of the journal, with plugins for its rules, Kurdish texts and Zenodo DOIs.",
+    roleKu: "دامەزراندن، دیزاین و بڵاوکردنەوەی گۆڤارەکە، لەگەڵ پلاگینەکان بۆ ڕێساکانی، دەقە کوردییەکان و DOI ـی Zenodo.",
+    audience: "Researchers and students of the University of Raparin who publish or read life-sciences research.",
+    audienceKu: "توێژەران و خوێندکارانی زانکۆی ڕاپەڕین کە توێژینەوەی زانستەکانی ژیان بڵاو دەکەنەوە یان دەیخوێننەوە.",
+    stats: [{ value: 3, icon: "bi-translate", label: "Languages", labelKu: "زمان" }],
+    preview_url: "https://journal.entomo.online",
+    github_url: "",
+    file: "/projects/journal.webp",
+  },
+  {
     id: 20,
     nama: "GWRC Rain and Snow Watch",
     deskripsi:
