@@ -223,6 +223,29 @@ export const STATIC_PROJECTS = [
     file: "/projects/e-library.webp",
   },
   {
+    id: 27,
+    nama: "College of Science Electronic Library, First Version",
+    deskripsi:
+      "The first site of the college library, still open: links to the book collections of five departments and two general libraries, and the story of the library, in eight languages. Each language has a page of its own, and the design follows the colours of the university crest.",
+    kategori: "landing-page",
+    status: "completed",
+    tools: ["HTML", "CSS", "JavaScript", "Node.js"],
+    fitur: ["Eight languages", "Seven book collections", "Light and dark"],
+    namaKu: "کتێبخانەی ئەلیکترۆنیی کۆلێژی زانست، وەشانی یەکەم",
+    deskripsiKu: "یەکەم ماڵپەڕی کتێبخانەی کۆلێژ، کە هێشتا کراوەیە: بەستەر بۆ کتێبەکانی پێنج بەش و دوو کتێبخانەی گشتی، و مێژووی کتێبخانەکە، بە هەشت زمان. هەر زمانێک پەڕەی خۆی هەیە، و دیزاینەکە ڕەنگەکانی لۆگۆی زانکۆی هەیە.",
+    fiturKu: ["هەشت زمان", "حەوت کۆمەڵەی کتێب", "ڕووناک و تاریک"],
+    role: "Website developer in the BioNova student team.",
+    roleKu: "گەشەپێدەری ماڵپەڕ لە تیمی خوێندکارانی BioNova.",
+    audience: "Students and staff of the College of Science.",
+    audienceKu: "خوێندکاران و ستافی کۆلێژی زانست.",
+    stats: [
+      { value: 8, icon: "bi-translate", label: "Languages", labelKu: "زمان" },
+    ],
+    preview_url: "https://sc-library.biio.dev/",
+    github_url: "https://github.com/scence-bio/library",
+    file: "/projects/sc-library.webp",
+  },
+  {
     id: 18,
     nama: "Biology Department Website",
     deskripsi:
