@@ -263,7 +263,7 @@ export const STATIC_PROJECTS = [
       { value: 29, icon: "bi-layers", label: "Map layers", labelKu: "چینی نەخشە" },
       { value: 3, icon: "bi-translate", label: "Languages", labelKu: "زمان" },
     ],
-    preview_url: "https://rain.entomo.online",
+    preview_url: "https://rain.biio.dev",
     github_url: "",
     file: "/projects/rain-snow-watch.webp",
   },
