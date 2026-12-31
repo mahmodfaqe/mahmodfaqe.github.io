@@ -196,7 +196,7 @@ export const STATIC_PROJECTS = [
     stats: [
       { value: 8, icon: "bi-translate", label: "Catalogue languages", labelKu: "زمانی کاتالۆگ" },
     ],
-    preview_url: "https://dormitory-uor.online",
+    preview_url: "https://library.biio.dev",
     github_url: "",
     file: "/projects/e-library.webp",
   },
@@ -351,7 +351,7 @@ export const STATIC_PROJECTS = [
     audience: "Teachers, students and groups playing quizzes together in class or online.",
     audienceKu: "مامۆستایان، خوێندکاران و گرووپەکان کە پێکەوە لە پۆل یان ئۆنلاین یاریی پرسیار دەکەن.",
     stats: [{ value: 3, icon: "bi-translate", label: "Languages", labelKu: "زمان" }],
-    preview_url: "https://scence-bio.github.io/Pirs-Web/",
+    preview_url: "https://pirs.biio.dev",
     github_url: "",
     file: "/projects/pirs.webp",
   },
