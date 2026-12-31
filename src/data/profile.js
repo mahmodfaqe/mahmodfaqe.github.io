@@ -415,7 +415,7 @@ export const STATIC_PROJECTS = [
     roleKu: "دروستکردنی هەردوو پەڕەکە، دیمەنە سێڕەهەندییەکانیان و یارییەکە.",
     audience: "A showcase of interactive 3D on the web.",
     audienceKu: "نموونەیەکی سێڕەهەندیی کارلێککار لەسەر وێب.",
-    preview_url: "https://biio.dev/snobbird/",
+    preview_url: "https://bird.biio.dev/",
     github_url: "https://github.com/mahmodfaqe/snobbird",
     file: "/projects/snobbird.webp",
   },

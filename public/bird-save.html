@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>snobbird</title>
+<!-- snobbird was at biio.dev/snobbird until 2026-12-31. Its new address opens this page unseen and gets what this browser kept there. -->
+<script>
+  if (parent !== window) {
+    const things = {}
+    try {
+      for (const key of Object.keys(localStorage)) {
+        if (key === 'veldrah' || (/^snobbird(-|$)/.test(key) && key !== 'snobbird-google')) things[key] = localStorage.getItem(key)
+      }
+    } catch {
+      // nothing was kept
+    }
+    parent.postMessage(things, 'https://bird.biio.dev')
+  }
+</script>
+</html>
