@@ -3,9 +3,9 @@ import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useLocale } from "../i18n/LocaleContext";
+import { pathFor } from "../i18n/paths";
 import {
     buildSectionHref,
-    getSectionBasePath,
     isKnownSectionId,
     isSectionPagePath,
 } from "../utils/sectionNavigation";
@@ -13,6 +13,10 @@ import { getNavbarOffset, scrollToSectionId } from "../utils/sectionScroll";
 import BrandLogo from "./BrandLogo";
 
 const NAV_IDS = ["home", "about", "tools", "journey", "project", "services", "contact"];
+const LANGUAGES = [
+    { locale: "en", tag: "en", label: "langEn", name: "langEnName" },
+    { locale: "ku", tag: "ckb", label: "langKu", name: "langKuName" },
+];
 
 export default function Navbar() {
     const location = useLocation();
@@ -28,7 +32,6 @@ export default function Navbar() {
         role === "admin" &&
         (location.pathname.startsWith("/admin") || location.pathname.startsWith("/project/"));
     const isSectionPage = isSectionPagePath(location.pathname);
-    const sectionBasePath = getSectionBasePath(location.pathname);
     const visibleActiveSection = isSectionPage ? activeSection : "";
 
     const handleLogout = async () => {
@@ -39,6 +42,13 @@ export default function Navbar() {
         setIsNavOpen(false);
         navigate(logoutTarget, { replace: true });
         await logout();
+    };
+
+    // A link, so that search engines find the other language; a plain click switches in place.
+    const handleLanguageClick = (event, next) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+        event.preventDefault();
+        setLocale(next);
     };
 
     const handleSectionClick = (event, sectionId) => {
@@ -125,9 +135,9 @@ export default function Navbar() {
         window.history.replaceState(
             window.history.state,
             "",
-            `${sectionBasePath}${nextHash}`,
+            `${window.location.pathname}${nextHash}`,
         );
-    }, [visibleActiveSection, isSectionPage, location.hash, sectionBasePath]);
+    }, [visibleActiveSection, isSectionPage, location.hash]);
 
     useEffect(() => {
         function handleResize() {
@@ -194,26 +204,20 @@ export default function Navbar() {
 
                         <li className="nav-item lang-switch-item">
                             <div className="lang-switch" role="group" aria-label={t.nav.language}>
-                                <button
-                                    type="button"
-                                    className={`lang-btn ${locale === "en" ? "active" : ""}`}
-                                    onClick={() => setLocale("en")}
-                                    aria-pressed={locale === "en"}
-                                    aria-label={t.nav.langEnName}
-                                    title={t.nav.langEnName}
-                                >
-                                    {t.nav.langEn}
-                                </button>
-                                <button
-                                    type="button"
-                                    className={`lang-btn ${locale === "ku" ? "active" : ""}`}
-                                    onClick={() => setLocale("ku")}
-                                    aria-pressed={locale === "ku"}
-                                    aria-label={t.nav.langKuName}
-                                    title={t.nav.langKuName}
-                                >
-                                    {t.nav.langKu}
-                                </button>
+                                {LANGUAGES.map((item) => (
+                                    <a
+                                        key={item.locale}
+                                        className={`lang-btn ${locale === item.locale ? "active" : ""}`.trim()}
+                                        href={pathFor(item.locale, location.pathname)}
+                                        hrefLang={item.tag}
+                                        onClick={(event) => handleLanguageClick(event, item.locale)}
+                                        aria-current={locale === item.locale ? "true" : undefined}
+                                        aria-label={t.nav[item.name]}
+                                        title={t.nav[item.name]}
+                                    >
+                                        {t.nav[item.label]}
+                                    </a>
+                                ))}
                             </div>
                         </li>
 

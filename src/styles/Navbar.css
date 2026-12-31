@@ -240,6 +240,9 @@
 }
 
 .lang-btn {
+    display: inline-grid;
+    place-items: center;
+    text-decoration: none;
     border: 0;
     background: transparent;
     color: var(--text-muted);

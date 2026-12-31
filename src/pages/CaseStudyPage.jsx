@@ -3,12 +3,14 @@ import { Link, useParams } from "react-router-dom";
 import Footer from "../components/Footer";
 import NotFound from "../components/NotFound";
 import { CASE_STUDIES, getCaseStudy } from "../data/caseStudies";
-import { PROFILE, STATIC_PROJECTS } from "../data/profile";
+import { STATIC_PROJECTS } from "../data/profile";
+import { withBrand } from "../data/seo";
 import { formatNumber } from "../i18n/digits";
 import { useLocale } from "../i18n/LocaleContext";
 import { localized } from "../i18n/localize";
 import { hasSafeHttpUrl, sanitizeHttpUrl } from "../utils/safeUrl";
 import { getAppleStoreLabel } from "../utils/storeLinks";
+import { usePageMeta } from "../utils/usePageMeta";
 import { buildWhatsappHref } from "../utils/whatsapp";
 import "../styles/CaseStudy.css";
 
@@ -52,14 +54,11 @@ export default function CaseStudyPage() {
   const project = study ? STATIC_PROJECTS.find((item) => item.id === study.projectId) : undefined;
   const name = project ? localized(project, "nama", locale) : "";
 
-  useEffect(() => {
-    if (!name) return undefined;
-
-    document.title = `${name} — ${PROFILE.firstName} ${PROFILE.lastName}`;
-    return () => {
-      document.title = `${PROFILE.firstName} ${PROFILE.lastName} — Portfolio`;
-    };
-  }, [name]);
+  usePageMeta({
+    title: name && withBrand(name),
+    description: study && localized(study, "summary", locale),
+    path: study && `/projects/${study.slug}/`,
+  });
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });

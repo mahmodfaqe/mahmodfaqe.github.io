@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 
 import About from "./components/About";
 import Home from "./components/Home";
@@ -23,7 +23,9 @@ import CvPage from "./pages/CvPage";
 import { AuthProvider } from "./context/AuthContext";
 import supabase from "./assets/supabase-client";
 import ProtectedRoute from "./context/ProtectedRoute";
-import { LocaleProvider, useLocale } from "./i18n/LocaleContext";
+import { LocaleRouter, useLocale } from "./i18n/LocaleContext";
+import { PAGE_META } from "./data/seo";
+import { usePageMeta } from "./utils/usePageMeta";
 
 const Login = lazy(() => import("./Admin/Login"));
 const CaseStudyPage = lazy(() => import("./pages/CaseStudyPage"));
@@ -123,7 +125,9 @@ function useActiveSectionHash() {
 }
 
 function LandingPage() {
+  const { locale } = useLocale();
   useActiveSectionHash();
+  usePageMeta({ ...PAGE_META.home[locale], path: "/" });
 
   return (
     <SiteLayout>
@@ -282,98 +286,96 @@ function AosManager() {
 function App() {
   return (
     <ErrorBoundary>
-      <LocaleProvider>
+      <LocaleRouter>
         <AuthProvider>
-          <BrowserRouter>
-            <ViewportManager />
-            <AosManager />
-            <Analytics />
-            <Suspense fallback={<RouteFallback />}>
-              <Routes>
-                <Route path="/" element={<LandingPage />} />
+          <ViewportManager />
+          <AosManager />
+          <Analytics />
+          <Suspense fallback={<RouteFallback />}>
+            <Routes>
+              <Route path="/" element={<LandingPage />} />
 
-                <Route
-                  path="/cv"
-                  element={
-                    <SoftRouteLayout>
-                      <CvPage />
-                    </SoftRouteLayout>
-                  }
-                />
+              <Route
+                path="/cv"
+                element={
+                  <SoftRouteLayout>
+                    <CvPage />
+                  </SoftRouteLayout>
+                }
+              />
 
-                <Route
-                  path="/projects/:slug"
-                  element={
-                    <SoftRouteLayout>
-                      <CaseStudyPage />
-                    </SoftRouteLayout>
-                  }
-                />
+              <Route
+                path="/projects/:slug"
+                element={
+                  <SoftRouteLayout>
+                    <CaseStudyPage />
+                  </SoftRouteLayout>
+                }
+              />
 
-                <Route path="/projects" element={<Navigate to="/#project" replace />} />
+              <Route path="/projects" element={<Navigate to="/#project" replace />} />
 
-                <Route
-                  path="/admin"
-                  element={
-                    supabase ? (
-                      <>
-                        <BackgroundLayer />
-                        <Login />
-                      </>
-                    ) : (
-                      <SoftRouteLayout>
-                        <NotFound />
-                      </SoftRouteLayout>
-                    )
-                  }
-                />
-
-                <Route path="/admin/login" element={<Navigate to="/admin" replace />} />
-
-                <Route
-                  path="/admin/dashboard"
-                  element={
-                    <ProtectedRoute>
-                      <LandingPage />
-                    </ProtectedRoute>
-                  }
-                />
-
-                <Route
-                  path="/project/add"
-                  element={
-                    <ProtectedRoute>
-                      <SiteLayout>
-                        <AddProjectPage />
-                      </SiteLayout>
-                    </ProtectedRoute>
-                  }
-                />
-
-                <Route
-                  path="/project/edit/:id"
-                  element={
-                    <ProtectedRoute>
-                      <SiteLayout>
-                        <EditProjectPage />
-                      </SiteLayout>
-                    </ProtectedRoute>
-                  }
-                />
-
-                <Route
-                  path="*"
-                  element={
+              <Route
+                path="/admin"
+                element={
+                  supabase ? (
+                    <>
+                      <BackgroundLayer />
+                      <Login />
+                    </>
+                  ) : (
                     <SoftRouteLayout>
                       <NotFound />
                     </SoftRouteLayout>
-                  }
-                />
-              </Routes>
-            </Suspense>
-          </BrowserRouter>
+                  )
+                }
+              />
+
+              <Route path="/admin/login" element={<Navigate to="/admin" replace />} />
+
+              <Route
+                path="/admin/dashboard"
+                element={
+                  <ProtectedRoute>
+                    <LandingPage />
+                  </ProtectedRoute>
+                }
+              />
+
+              <Route
+                path="/project/add"
+                element={
+                  <ProtectedRoute>
+                    <SiteLayout>
+                      <AddProjectPage />
+                    </SiteLayout>
+                  </ProtectedRoute>
+                }
+              />
+
+              <Route
+                path="/project/edit/:id"
+                element={
+                  <ProtectedRoute>
+                    <SiteLayout>
+                      <EditProjectPage />
+                    </SiteLayout>
+                  </ProtectedRoute>
+                }
+              />
+
+              <Route
+                path="*"
+                element={
+                  <SoftRouteLayout>
+                    <NotFound />
+                  </SoftRouteLayout>
+                }
+              />
+            </Routes>
+          </Suspense>
         </AuthProvider>
-      </LocaleProvider>
+      </LocaleRouter>
     </ErrorBoundary>
   );
 }

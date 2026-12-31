@@ -1,8 +1,9 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { PROFILE, SERVICES, STATIC_PROJECTS, STATIC_SKILLS, JOURNEY_CONTENT } from "../data/profile";
 import { useLocale } from "../i18n/LocaleContext";
 import { localized } from "../i18n/localize";
+import { PAGE_META } from "../data/seo";
+import { usePageMeta } from "../utils/usePageMeta";
 import "../styles/CvPage.css";
 
 export default function CvPage() {
@@ -10,12 +11,7 @@ export default function CvPage() {
   const completed = STATIC_PROJECTS.filter((p) => p.status === "completed");
   const skills = STATIC_SKILLS.map((s) => s.nama).join(" · ");
 
-  useEffect(() => {
-    document.title = `${PROFILE.fullName} — CV`;
-    return () => {
-      document.title = `${PROFILE.firstName} ${PROFILE.lastName} — Portfolio`;
-    };
-  }, []);
+  usePageMeta({ ...PAGE_META.cv[locale], path: "/cv/" });
 
   return (
     <div className="cv-page">

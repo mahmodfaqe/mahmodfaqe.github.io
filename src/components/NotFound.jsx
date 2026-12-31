@@ -1,9 +1,13 @@
 import { Link } from "react-router-dom";
 import { useLocale } from "../i18n/LocaleContext";
+import { withBrand } from "../data/seo";
+import { usePageMeta } from "../utils/usePageMeta";
 import "../styles/SoftPage.css";
 
 export default function NotFound() {
   const { t } = useLocale();
+
+  usePageMeta({ title: withBrand(t.notFound.title) });
 
   return (
     <div className="soft-page">

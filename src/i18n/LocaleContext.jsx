@@ -1,31 +1,44 @@
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, startTransition, useContext, useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { Router, UNSAFE_createBrowserHistory as createBrowserHistory } from "react-router-dom";
+import { KURDISH_BASE, localeOfPath, pathFor } from "./paths";
 import { TRANSLATIONS } from "./translations";
 
 const STORAGE_KEY = "portfolio:locale";
 const LocaleContext = createContext(null);
 
-function readInitialLocale() {
-  if (typeof window === "undefined") return "en";
-  const saved = window.localStorage.getItem(STORAGE_KEY);
-  if (saved === "en" || saved === "ku") return saved;
-  return "en";
+function addressIn(locale) {
+  const { pathname, search, hash } = window.location;
+  return `${pathFor(locale, pathname)}${search}${hash}`;
 }
 
-export function LocaleProvider({ children }) {
-  const [locale, setLocaleState] = useState(readInitialLocale);
+// A visitor who chose Kurdish before is taken from a plain address to the Kurdish one.
+if (window.localStorage.getItem(STORAGE_KEY) === "ku" && localeOfPath(window.location.pathname) !== "ku") {
+  window.history.replaceState(window.history.state, "", addressIn("ku"));
+}
+
+const history = createBrowserHistory({ window, v5Compat: true });
+
+/** The router of the site. The address decides the language, so the two can never differ. */
+export function LocaleRouter({ children }) {
+  const [{ action, location }, setPlace] = useState({ action: history.action, location: history.location });
+  const locale = localeOfPath(location.pathname);
+
+  useLayoutEffect(
+    () => history.listen((next) => startTransition(() => setPlace({ action: next.action, location: next.location }))),
+    [],
+  );
 
   useEffect(() => {
     const root = document.documentElement;
     root.lang = locale === "ku" ? "ckb" : "en";
     root.dir = locale === "ku" ? "rtl" : "ltr";
-    window.localStorage.setItem(STORAGE_KEY, locale);
   }, [locale]);
 
   const value = useMemo(() => {
     const setLocale = (next) => {
-      if (next === "en" || next === "ku") {
-        setLocaleState(next);
-      }
+      if (next !== "en" && next !== "ku") return;
+      window.localStorage.setItem(STORAGE_KEY, next);
+      history.replace(addressIn(next), window.history.state?.usr);
     };
 
     const t = TRANSLATIONS[locale] ?? TRANSLATIONS.en;
@@ -33,7 +46,13 @@ export function LocaleProvider({ children }) {
     return { locale, setLocale, t, isRtl: locale === "ku" };
   }, [locale]);
 
-  return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
+  return (
+    <LocaleContext.Provider value={value}>
+      <Router basename={locale === "ku" ? KURDISH_BASE : "/"} location={location} navigationType={action} navigator={history}>
+        {children}
+      </Router>
+    </LocaleContext.Provider>
+  );
 }
 
 // Hook colocated with provider (same pattern as AuthContext).
@@ -41,7 +60,7 @@ export function LocaleProvider({ children }) {
 export function useLocale() {
   const ctx = useContext(LocaleContext);
   if (!ctx) {
-    throw new Error("useLocale must be used within LocaleProvider");
+    throw new Error("useLocale must be used within LocaleRouter");
   }
   return ctx;
 }
