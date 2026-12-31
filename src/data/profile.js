@@ -108,6 +108,30 @@ export const STATIC_PROJECTS = [
     caseStudy: "air-quality",
   },
   {
+    id: 26,
+    nama: "BioDev Cashier",
+    deskripsi:
+      "A point of sale for shops, restaurants, pharmacies, clinics, gyms and other businesses, in Kurdish, Arabic and English. The till runs on a Windows computer and sells without internet; the owner follows sales, stock, debts and profit on a phone. Each kind of business gets a sales screen of its own.",
+    kategori: "web-app",
+    status: "completed",
+    tools: ["Flutter", "Laravel", "Filament", "PostgreSQL", "SQLite", "Docker"],
+    fitur: ["Works offline", "Screen per kind of business", "Stock and purchases", "Debts and installments", "Several branches", "QR menu", "Self-updating Windows program"],
+    deskripsiKu: "بەرنامەی کاشێر بۆ دوکان، چێشتخانە، دەرمانخانە، کلینیک، هۆڵی وەرزشی و کارەکانی تر، بە کوردی، عەرەبی و ئینگلیزی. کاشێرەکە لەسەر کۆمپیوتەری Windows کار دەکات و بێ ئینتەرنێتیش دەفرۆشێت؛ خاوەن کار لە مۆبایلەکەیەوە فرۆشتن، کۆگا، قەرز و قازانج دەبینێت. هەر جۆرە کارێک شاشەی فرۆشتنی خۆی هەیە.",
+    fiturKu: ["بێ ئینتەرنێت کار دەکات", "شاشەی تایبەت بۆ هەر جۆرە کارێک", "کۆگا و کڕین", "قەرز و قیست", "چەند لقێک", "پێڕستی QR", "بەرنامەی Windows کە خۆی نوێ دەکاتەوە"],
+    role: "Design and development of the till, the center and the server.",
+    roleKu: "دیزاین و دروستکردنی کاشێرەکە، ناوەندەکە و سێرڤەرەکە.",
+    audience: "Owners of shops, restaurants, pharmacies, clinics and other businesses, and their cashiers.",
+    audienceKu: "خاوەنی دوکان، چێشتخانە، دەرمانخانە، کلینیک و کارەکانی تر، و کاشێرەکانیان.",
+    stats: [
+      { value: 38, icon: "bi-shop", label: "Kinds of business", labelKu: "جۆری کار" },
+      { value: 3, icon: "bi-translate", label: "Languages", labelKu: "زمان" },
+    ],
+    preview_url: "https://cashier.biio.dev/en",
+    github_url: "",
+    file: "/projects/cashier.webp",
+    caseStudy: "cashier",
+  },
+  {
     id: 3,
     nama: "Global Warming Research Center Website",
     deskripsi:
